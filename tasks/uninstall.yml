@@ -72,6 +72,7 @@
               {{ n8n_container_network }}
           register: n8n_network_deletion_result
           changed_when: n8n_container_network in n8n_network_deletion_result.stdout
+          failed_when: n8n_network_deletion_result.rc != 0 and 'not found' not in n8n_network_deletion_result.stderr
 
 - name: Check existence of n8n local config path
   ansible.builtin.stat:
