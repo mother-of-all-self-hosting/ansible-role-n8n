@@ -62,7 +62,7 @@
           community.docker.docker_network:
             name: "{{ n8n_container_network }}"
             state: absent
-          register: n8n_network_deletion_result
+          register: n8n_network_deletion_result_ansible_module
 
         - name: Ensure n8n container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -70,9 +70,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ n8n_container_network }}
-          register: n8n_network_deletion_result
-          changed_when: n8n_container_network in n8n_network_deletion_result.stdout
-          failed_when: n8n_network_deletion_result.rc != 0 and 'not found' not in n8n_network_deletion_result.stderr
+          register: n8n_network_deletion_result_command
+          changed_when: n8n_container_network in n8n_network_deletion_result_command.stdout
+          failed_when: n8n_network_deletion_result_command.rc != 0 and 'not found' not in n8n_network_deletion_result_command.stderr
 
 - name: Check existence of n8n local config path
   ansible.builtin.stat:
