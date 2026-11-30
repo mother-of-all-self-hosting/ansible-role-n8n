@@ -21,6 +21,8 @@ n8n_config_path: "{{ n8n_data_path }}/.n8n"
 # renovate: datasource=docker depName=docker.n8n.io/n8nio/n8n versioning=semver
 n8n_version: 3.3.0
 
+n8n_architecture: amd64
+
 # The n8n container image uses UID and GID 1000 for the user node internally.
 n8n_uid: "1000"
 n8n_gid: "1000"
