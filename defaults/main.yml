@@ -19,7 +19,7 @@ n8n_data_path: "{{ n8n_base_path }}/data"
 n8n_config_path: "{{ n8n_data_path }}/.n8n"
 
 # renovate: datasource=docker depName=docker.n8n.io/n8nio/n8n versioning=semver
-n8n_version: 3.3.0
+n8n_version: 3.5.2
 
 n8n_architecture: amd64
 
